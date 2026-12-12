@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ใบสมัคร M.B.A. for Visionary Leaders รุ่นที่ 30</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+/* ======================================================
+   ตั้งค่าหลัก — แก้เฉพาะส่วน CONFIG ในสคริปต์ด้านล่างก็พอ
+   ====================================================== */
+:root{
+  --navy:#1f2f5c; --navy-2:#2c4180; --gold:#c9a227; --bg:#f4f5f9;
+  --line:#dcdfe8; --text:#1d2433; --muted:#66708a; --ok:#06c755; --err:#c62828;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.55}
+header.top{background:var(--navy);color:#fff;padding:28px 16px 22px;text-align:center;border-bottom:4px solid var(--gold)}
+header.top h1{margin:0 0 4px;font-size:1.45rem}
+header.top p{margin:2px 0;opacity:.9}
+.wrap{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+.demo{background:#fff4d6;border:1px solid #f0d58a;color:#7a5a00;padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:.92rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 18px 8px;margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:1.1rem;color:var(--navy);border-left:4px solid var(--gold);padding-left:10px}
+.card h3{margin:14px 0 8px;font-size:1rem;color:var(--navy-2)}
+.grid{display:grid;gap:10px 14px;grid-template-columns:repeat(12,1fr);margin-bottom:10px}
+.c12{grid-column:span 12}.c8{grid-column:span 8}.c6{grid-column:span 6}.c4{grid-column:span 4}.c3{grid-column:span 3}.c2{grid-column:span 2}
+@media(max-width:640px){.c8,.c6,.c4,.c3{grid-column:span 12}.c2{grid-column:span 6}}
+label.f{display:block;font-size:.9rem;color:var(--muted);margin-bottom:3px}
+label.f .req{color:var(--err)}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=number],select,textarea{
+  width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid #b9c6ee;border-color:var(--navy-2)}
+.opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:4px 0 10px}
+.opts label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.majors{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+@media(max-width:640px){.majors{grid-template-columns:1fr}}
+.major{border:2px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.major:has(input:checked){border-color:var(--navy);background:#eef2fc}
+.major b{display:block;color:var(--navy)}
+.fee{font-size:.95rem;color:var(--muted);margin:0 0 10px}
+table.edu{width:100%;border-collapse:collapse;margin-bottom:10px}
+table.edu th{font-size:.85rem;color:var(--muted);font-weight:600;text-align:left;padding:4px}
+table.edu td{padding:3px}
+@media(max-width:640px){
+  table.edu thead{display:none}
+  table.edu tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:8px}
+  table.edu td:first-child,table.edu td:nth-child(4){grid-column:span 2}
+}
+.hidden{display:none!important}
+.up-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.up-row:first-child{border-top:0}
+.up-info{flex:1;min-width:220px}
+.up-info b{display:block}
+.up-info label{font-size:.88rem;color:var(--muted);display:flex;gap:6px;align-items:center;margin-top:3px;cursor:pointer}
+.up-thumb{width:52px;height:64px;border:1px dashed var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:var(--muted);overflow:hidden;flex:none;background:#fafbfd}
+.up-thumb img{width:100%;height:100%;object-fit:cover}
+.up-act{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.filebtn{display:inline-block;border:1.5px solid var(--navy);color:var(--navy);border-radius:8px;padding:6px 14px;cursor:pointer;font-weight:600;font-size:.92rem}
+.filebtn input{display:none}
+.up-name{font-size:.85rem;color:var(--muted);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.up-name.ok{color:#137333}
+.up-name.bad{color:var(--err)}
+.up-x{border:0;background:none;color:var(--err);cursor:pointer;font-size:1.1rem;padding:0 4px}
+.photo img{width:100%;height:100%;object-fit:cover}
+.consent{background:#f7f8fc;border-radius:8px;padding:12px;font-size:.92rem;margin-bottom:10px}
+.consent label{display:flex;gap:8px;align-items:flex-start;margin-top:8px;cursor:pointer}
+.consent input{margin-top:5px}
+.actions{text-align:center;margin-top:8px}
+button.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:13px 28px;cursor:pointer;font-size:1.05rem}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-primary:disabled{opacity:.6;cursor:wait}
+.btn-line{background:var(--ok);color:#fff;text-decoration:none;display:inline-block;border-radius:10px;padding:13px 28px;font-weight:700}
+.btn-ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)!important}
+.errbox{color:var(--err);margin:10px 0;font-weight:600}
+input.invalid,select.invalid{border-color:var(--err);background:#fff6f6}
+
+/* ---------- หน้าส่งสำเร็จ ---------- */
+#done .card{text-align:center;padding:26px 18px}
+#done .no{font-size:1.6rem;font-weight:700;color:var(--navy);letter-spacing:1px;margin:6px 0 4px}
+#qr{display:inline-block;padding:10px;background:#fff;border:1px solid var(--line);border-radius:10px;margin:12px 0}
+.steps{text-align:left;max-width:460px;margin:12px auto;padding-left:20px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+
+/* ---------- เอกสารสำหรับพิมพ์ ---------- */
+#printDoc{display:none}
+@media print{
+  @page{size:A4;margin:12mm 14mm}
+  body{background:#fff;font-size:13.5px;line-height:1.5}
+  header.top,.wrap{display:none!important}
+  #printDoc{display:block}
+}
+.pg{page-break-after:always;position:relative}
+.pg:last-child{page-break-after:auto}
+.pd-c{text-align:center}
+.pd-h1{font-size:17px;font-weight:700;margin:2px 0}
+.pd-right{text-align:right}
+.photo{position:absolute;right:0;top:34px;width:2.6cm;height:3.2cm;border:1px solid #000;display:flex;align-items:center;justify-content:center;font-size:12px;color:#555}
+.fill{display:inline-block;border-bottom:1px dotted #000;min-width:60px;padding:0 6px;font-weight:600}
+.w1{min-width:110px}.w2{min-width:180px}.w3{min-width:260px}.wf{display:block;min-width:0;margin:2px 0}
+.cb{display:inline-block;width:12px;height:12px;border:1px solid #000;vertical-align:-1px;margin:0 4px 0 6px;text-align:center;line-height:10px;font-size:11px;font-weight:700}
+.sec{font-weight:700;margin:8px 0 2px}
+.ln{margin:3px 0 3px 14px}
+table.pt{width:100%;border-collapse:collapse;margin:4px 0}
+table.pt th,table.pt td{border:1px solid #000;padding:3px 5px;font-size:12.5px;vertical-align:top}
+table.pt th{font-weight:600;text-align:center}
+.sig{margin-top:14px;margin-left:45%;line-height:2}
+.hr{border-top:1px solid #000;margin:12px 0 8px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>ใบสมัครคัดเลือกเข้าศึกษา</h1>
+  <p>โครงการพิเศษ หลักสูตรบริหารธุรกิจมหาบัณฑิต (M.B.A. for Visionary Leaders) รุ่นที่ 30</p>
+  <p>มหาวิทยาลัยรามคำแหง ภาค 2 ปีการศึกษา 2569</p>
+</header>
+
+<div class="wrap">
+<div id="demoBanner" class="demo hidden">โหมดทดลอง: ยังไม่ได้ใส่ลิงก์ Apps Script ใน CONFIG ข้อมูลจะยังไม่ถูกบันทึกลง Google Sheet</div>
+
+<form id="appForm" novalidate>
+<input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off"><!-- กันบอต -->
+
+<!-- กลุ่มวิชา -->
+<div class="card">
+  <h2>กลุ่มวิชาที่สมัคร <span style="color:var(--err)">*</span></h2>
+  <div class="majors">
+    <label class="major"><input type="radio" name="major" value="วิชาเอกการจัดการ (เรียนวันเสาร์)" required>
+      <span><b>วิชาเอกการจัดการ</b>เรียนวันเสาร์</span></label>
+    <label class="major"><input type="radio" name="major" value="วิชาเอกการตลาด (เรียนวันอาทิตย์)">
+      <span><b>วิชาเอกการตลาด</b>เรียนวันอาทิตย์</span></label>
+  </div>
+  <p class="fee">ค่าธรรมเนียมการศึกษา: หลักสูตร 199,000 บาท (ศึกษาดูงาน ณ สาธารณรัฐประชาชนจีน)</p>
+</div>
+
+<!-- 1. ข้อมูลส่วนตัว -->
+<div class="card">
+  <h2>1. รายละเอียดส่วนตัว</h2>
+  <h3>1.1 ชื่อ–นามสกุล</h3>
+  <div class="opts">
+    <label><input type="radio" name="title_th" value="นาย" required> นาย</label>
+    <label><input type="radio" name="title_th" value="นาง"> นาง</label>
+    <label><input type="radio" name="title_th" value="นางสาว"> นางสาว</label>
+    <label><input type="radio" name="title_th" value="อื่น ๆ"> อื่น ๆ</label>
+  </div>
+  <div class="grid">
+    <div class="c4 hidden" id="titleOtherBox"><label class="f">ระบุคำนำหน้า</label><input type="text" name="title_th_other"></div>
+    <div class="c4"><label class="f">ชื่อ (ภาษาไทย) <span class="req">*</span></label><input type="text" name="fname_th" required></div>
+    <div class="c4"><label class="f">นามสกุล (ภาษาไทย) <span class="req">*</span></label><input type="text" name="lname_th" required></div>
+    <div class="c4"><label class="f">ชื่อเล่น</label><input type="text" name="nickname"></div>
+  </div>
+  <div class="grid">
+    <div class="c4"><label class="f">TITLE <span class="req">*</span></label>
+      <select name="title_en" required><option value="">— เลือก —</option><option>MR.</option><option>MRS.</option><option>MS.</option><option>OTHER</option></select></div>
+    <div class="c4"><label class="f">FIRST NAME <span class="req">*</span></label><input type="text" name="fname_en" required style="text-transform:uppercase"></div>
+    <div class="c4"><label class="f">LAST NAME <span class="req">*</span></label><input type="text" name="lname_en" required style="text-transform:uppercase"></div>
+  </div>
+
+  <h3>1.2 วันเกิด</h3>
+  <div class="grid">
+    <div class="c4"><label class="f">วัน/เดือน/ปีเกิด <span class="req">*</span></label><input type="date" name="dob" required></div>
+    <div class="c4"><label class="f">สถานที่เกิด (จังหวัด)</label><input type="text" name="birth_province"></div>
+    <div class="c4"><label class="f">อายุ (ปี)</label><input type="number" name="age" min="15" max="99"></div>
+  </div>
+
+  <h3>1.3 ที่อยู่ปัจจุบัน (เพื่อติดต่อ)</h3>
+  <div class="grid">
+    <div class="c3"><label class="f">เลขที่</label><input type="text" name="addr_no"></div>
+    <div class="c6"><label class="f">หมู่บ้าน/อาคาร</label><input type="text" name="addr_village"></div>
+    <div class="c3"><label class="f">ซอย</label><input type="text" name="addr_soi"></div>
+    <div class="c4"><label class="f">ถนน</label><input type="text" name="addr_road"></div>
+    <div class="c4"><label class="f">แขวง/ตำบล</label><input type="text" name="addr_subdistrict"></div>
+    <div class="c4"><label class="f">เขต/อำเภอ</label><input type="text" name="addr_district"></div>
+    <div class="c4"><label class="f">จังหวัด</label><input type="text" name="addr_province"></div>
+    <div class="c4"><label class="f">รหัสไปรษณีย์</label><input type="text" name="addr_postcode" inputmode="numeric" maxlength="5"></div>
+    <div class="c4"><label class="f">โทรศัพท์/มือถือ <span class="req">*</span></label><input type="tel" name="phone" required></div>
+    <div class="c8"><label class="f">E-mail <span class="req">*</span></label><input type="email" name="email" required></div>
+    <div class="c4"><label class="f">LINE ID</label><input type="text" name="line_id"></div>
+  </div>
+
+  <h3>1.4 การทำงานปัจจุบัน</h3>
+  <div class="opts">
+    <label><input type="radio" name="work_status" value="ยังไม่ได้ทำงาน"> ยังไม่ได้ทำงาน</label>
+    <label><input type="radio" name="work_status" value="ทำงานแล้ว"> ทำงานแล้ว</label>
+  </div>
+  <div id="workBox" class="hidden">
+    <div class="grid">
+      <div class="c2"><label class="f">ทำงานมาแล้ว (ปี)</label><input type="number" name="work_years" min="0"></div>
+      <div class="c6"><label class="f">ตำแหน่ง</label><input type="text" name="work_position"></div>
+      <div class="c4"><label class="f">เงินเดือน (บาท)</label><input type="text" name="work_salary" inputmode="numeric"></div>
+      <div class="c8"><label class="f">ชื่อที่ทำงานปัจจุบัน</label><input type="text" name="work_name"></div>
+      <div class="c4"><label class="f">เลขที่</label><input type="text" name="work_no"></div>
+      <div class="c4"><label class="f">ถนน</label><input type="text" name="work_road"></div>
+      <div class="c4"><label class="f">แขวง/ตำบล</label><input type="text" name="work_subdistrict"></div>
+      <div class="c4"><label class="f">เขต/อำเภอ</label><input type="text" name="work_district"></div>
+      <div class="c4"><label class="f">จังหวัด</label><input type="text" name="work_province"></div>
+      <div class="c4"><label class="f">รหัสไปรษณีย์</label><input type="text" name="work_postcode" inputmode="numeric" maxlength="5"></div>
+      <div class="c4"><label class="f">โทรศัพท์ที่ทำงาน</label><input type="tel" name="work_phone"></div>
+    </div>
+  </div>
+
+  <h3>1.5 ที่อยู่ที่สามารถติดต่อได้สะดวก</h3>
+  <div class="opts">
+    <label><input type="radio" name="contact_addr" value="เหมือนข้อ 1.3" checked> เหมือนข้อ 1.3</label>
+    <label><input type="radio" name="contact_addr" value="เหมือนข้อ 1.4"> เหมือนข้อ 1.4</label>
+    <label><input type="radio" name="contact_addr" value="อื่น ๆ"> อื่น ๆ</label>
+  </div>
+  <div class="grid hidden" id="contactOtherBox"><div class="c12"><label class="f">ระบุที่อยู่</label><input type="text" name="contact_addr_other"></div></div>
+</div>
+
+<!-- 2. คุณวุฒิ -->
+<div class="card">
+  <h2>2. คุณวุฒิของผู้สมัคร</h2>
+  <h3>2.1 ประวัติการศึกษา</h3>
+  <table class="edu">
+    <thead><tr><th style="width:34%">โรงเรียน/วิทยาลัย/มหาวิทยาลัย</th><th style="width:11%">จาก พ.ศ.</th><th style="width:11%">ถึง พ.ศ.</th><th>ประกาศนียบัตร/ปริญญา และสาขา</th><th style="width:10%">เกรดเฉลี่ย</th></tr></thead>
+    <tbody id="eduBody"></tbody>
+  </table>
+
+  <h3>2.2 การศึกษาระดับปริญญาตรี</h3>
+  <div class="grid">
+    <div class="c6"><label class="f">วิชาเอก สาขา</label><input type="text" name="ba_major"></div>
+    <div class="c6"><label class="f">วิชาโท สาขา</label><input type="text" name="ba_minor"></div>
+  </div>
+  <div class="opts">
+    <label><input type="radio" name="ba_honors" value="ไม่ได้รับเกียรตินิยม"> ไม่ได้รับเกียรตินิยม</label>
+    <label><input type="radio" name="ba_honors" value="ได้รับเกียรตินิยม"> ได้รับเกียรตินิยม</label>
+  </div>
+  <div class="grid">
+    <div class="c4 hidden" id="honorsBox"><label class="f">อันดับ</label><select name="ba_honors_rank"><option value="">—</option><option>1</option><option>2</option></select></div>
+    <div class="c4"><label class="f">คะแนนเฉลี่ย GPA</label><input type="text" name="ba_gpa" inputmode="decimal"></div>
+  </div>
+</div>
+
+<!-- 3-4 -->
+<div class="card">
+  <h2>3. บุคคลอ้างอิง</h2>
+  <p class="fee" style="margin-top:-4px">บุคคลที่รู้จักคุ้นเคย หรืออ้างอิงได้ พร้อมที่อยู่และเบอร์โทรศัพท์</p>
+  <div class="grid">
+    <div class="c12"><label class="f">3.1</label><input type="text" name="ref1" placeholder="ชื่อ – ความสัมพันธ์ – ที่อยู่ – เบอร์โทร"></div>
+    <div class="c12"><label class="f">3.2</label><input type="text" name="ref2" placeholder="ชื่อ – ความสัมพันธ์ – ที่อยู่ – เบอร์โทร"></div>
+  </div>
+  <h2 style="margin-top:14px">4. มูลเหตุจูงใจที่เข้าศึกษา</h2>
+  <div class="grid">
+    <div class="c12"><label class="f">4.1</label><input type="text" name="motive1"></div>
+    <div class="c12"><label class="f">4.2</label><input type="text" name="motive2"></div>
+    <div class="c12"><label class="f">4.3</label><input type="text" name="motive3"></div>
+  </div>
+</div>
+
+<!-- 5-6 -->
+<div class="card">
+  <h2>5. ได้รับข้อมูลการเปิดรับสมัครมาจากที่ใด</h2>
+  <div class="opts">
+    <label><input type="checkbox" name="source" value="Google"> Google</label>
+    <label><input type="checkbox" name="source" value="Facebook | Instagram | Tiktok"> Facebook | Instagram | Tiktok</label>
+    <label><input type="checkbox" name="source" value="Website : www.vl.ru.ac.th"> www.vl.ru.ac.th</label>
+    <label><input type="checkbox" name="source" value="Website : www.mba-vl-ru.com"> www.mba-vl-ru.com</label>
+    <label><input type="checkbox" name="source" value="ศิษย์เก่า รุ่นพี่ฯลฯ"> ศิษย์เก่า รุ่นพี่ ฯลฯ</label>
+  </div>
+</div>
+
+<div class="card">
+  <h2>6. รูปถ่ายและเอกสารสำคัญ</h2>
+  <p class="fee" style="margin-top:-4px">อัปโหลดได้เลยถ้ามีไฟล์พร้อม <b>(ไม่บังคับ)</b> รองรับรูปภาพหรือ PDF ไม่เกินไฟล์ละ 5 MB
+    เอกสารที่ยังไม่อัปโหลด ติ๊กไว้ได้ว่าจะนำส่งภายหลัง</p>
+  <div id="uploadList"></div>
+</div>
+
+<!-- ยืนยัน -->
+<div class="card">
+  <h2>การยืนยันและความยินยอม</h2>
+  <div class="consent">
+    โครงการจะเก็บรวบรวมและใช้ข้อมูลส่วนบุคคลของท่านเพื่อการพิจารณาคัดเลือกเข้าศึกษา การติดต่อประสานงาน
+    และการบริหารจัดการหลักสูตรเท่านั้น โดยจะเปิดให้เฉพาะเจ้าหน้าที่ที่เกี่ยวข้องเข้าถึงข้อมูล และจะไม่เปิดเผยแก่บุคคลภายนอก
+    เว้นแต่ได้รับความยินยอมจากท่านหรือเป็นไปตามที่กฎหมายกำหนด
+    <label><input type="checkbox" name="consent_pdpa" value="ยินยอม" required> ข้าพเจ้ายินยอมให้เก็บและใช้ข้อมูลส่วนบุคคลตามวัตถุประสงค์ข้างต้น</label>
+    <label><input type="checkbox" name="certify" value="รับรอง" required> ข้าพเจ้าขอรับรองว่าเป็นผู้มีคุณสมบัติครบถ้วนตามประกาศของมหาวิทยาลัยฯ และข้อความที่กรอกพร้อมหลักฐานที่ใช้สมัครทั้งหมดถูกต้องตรงกับความเป็นจริงทุกประการ</label>
+  </div>
+  <div id="formErr" class="errbox hidden"></div>
+  <div class="actions"><button type="submit" class="btn btn-primary" id="submitBtn">ส่งใบสมัคร</button></div>
+</div>
+</form>
+
+<!-- หน้าส่งสำเร็จ -->
+<div id="done" class="hidden">
+  <div class="card">
+    <div style="font-size:2.4rem">✅</div>
+    <h2 style="border:0;padding:0;text-align:center">ส่งใบสมัครเรียบร้อยแล้ว</h2>
+    <div>เลขที่ใบสมัครของท่าน</div>
+    <div class="no" id="doneNo"></div>
+    <p style="color:var(--muted);margin-top:0">กรุณาจดเลขที่ใบสมัครไว้</p>
+    <div class="hr" style="border-color:var(--line);margin:18px 0"></div>
+    <div id="noLineMsg" class="hidden">
+      <h2 style="border:0;padding:0;text-align:center">ขั้นตอนต่อไป</h2>
+      <p>เจ้าหน้าที่โครงการจะติดต่อกลับทางโทรศัพท์หรืออีเมลที่ท่านให้ไว้<br>เพื่อแจ้งขั้นตอนการชำระค่าสมัครและการส่งเอกสาร</p>
+    </div>
+    <div id="lineSection">
+    <h2 style="border:0;padding:0;text-align:center">ขั้นตอนต่อไป: เพิ่มเพื่อน LINE ของโครงการ</h2>
+    <ol class="steps">
+      <li>สแกน QR Code หรือกดปุ่ม “เพิ่มเพื่อน LINE”</li>
+      <li>พิมพ์ <b>เลขที่ใบสมัคร</b> และ <b>ชื่อ–นามสกุล</b> ส่งในแชท</li>
+      <li>เจ้าหน้าที่จะติดต่อกลับเพื่อแจ้งขั้นตอนการชำระค่าสมัครและการส่งเอกสาร</li>
+    </ol>
+    <div id="qr"></div>
+    <div id="lineIdText" style="color:var(--muted)"></div>
+    </div>
+    <div class="btnrow">
+      <a id="lineBtn" class="btn-line" href="#" target="_blank" rel="noopener">เพิ่มเพื่อน LINE</a>
+      <button class="btn btn-ghost" id="printBtn" type="button">พิมพ์ใบสมัคร / บันทึกเป็น PDF</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<div id="printDoc"></div>
+
+<script>
+/* ======================================================
+   CONFIG — แก้ 3 ค่านี้ก่อนนำขึ้น Vercel
+   ====================================================== */
+const CONFIG = {
+  SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbyZa_MG0oCQkpCj8eb6WaE_RSuvKDs5AmONmcgIQ1I2BCjDdoYV0aCFuIJ5-OFqp0r1aA/exec',                         // ลิงก์ Web app ของ Google Apps Script (ลงท้ายด้วย /exec)
+  LINE_OA_URL: '',   // ลิงก์เพิ่มเพื่อน LINE OA ของโครงการ เช่น https://lin.ee/xxxx (เว้นว่าง = ซ่อนส่วนแอดไลน์)
+  LINE_OA_ID: ''     // LINE ID ที่จะแสดงใต้ QR เช่น @vlru
+};
+
+const $ = s => document.querySelector(s);
+const form = $('#appForm');
+if (!CONFIG.SCRIPT_URL) $('#demoBanner').classList.remove('hidden');
+
+/* ตารางประวัติการศึกษา 3 แถว */
+const eduBody = $('#eduBody');
+for (let i = 1; i <= 3; i++) {
+  eduBody.insertAdjacentHTML('beforeend', `<tr>
+    <td><input type="text" name="edu${i}_inst" placeholder="สถานศึกษา"></td>
+    <td><input type="text" name="edu${i}_from" inputmode="numeric" maxlength="4" placeholder="จาก พ.ศ."></td>
+    <td><input type="text" name="edu${i}_to" inputmode="numeric" maxlength="4" placeholder="ถึง พ.ศ."></td>
+    <td><input type="text" name="edu${i}_degree" placeholder="วุฒิ/ปริญญา และสาขา"></td>
+    <td><input type="text" name="edu${i}_gpa" inputmode="decimal" placeholder="GPA"></td></tr>`);
+}
+
+/* ---------- อัปโหลดรูปและเอกสาร ---------- */
+const UPLOADS = [
+  { key:'photo',          label:'รูปถ่าย 1 นิ้ว', hint:'ใช้ติดในใบสมัคร (รูปหน้าตรง)', imageOnly:true, doc:null },
+  { key:'doc_degree',     label:'สำเนาปริญญาบัตร หรือสำเนาใบรับรองสภา', doc:'สำเนาปริญญาบัตร หรือ สำเนาใบรับรองสภา 1 ฉบับ' },
+  { key:'doc_transcript', label:'สำเนาใบแสดงผลการศึกษาชั้นปริญญาตรี', doc:'สำเนาใบแสดงผลการศึกษาชั้นปริญญาตรี 1 ฉบับ' },
+  { key:'doc_id',         label:'สำเนาบัตรประจำตัวประชาชน หรือบัตรประจำตัวข้าราชการ', doc:'สำเนาบัตรประจำตัวประชาชน หรือบัตรประจำตัวข้าราชการ 1 ฉบับ' }
+];
+const MAX_BYTES = 5 * 1024 * 1024;
+const uploads = {}; // key -> {name, mimeType, data(base64), dataUrl}
+
+document.querySelector('#uploadList').innerHTML = UPLOADS.map(u => `
+  <div class="up-row" id="row_${u.key}">
+    <div class="up-thumb" id="th_${u.key}">${u.imageOnly ? 'รูป' : 'ไฟล์'}</div>
+    <div class="up-info"><b>${u.label}</b>
+      ${u.doc ? `<label><input type="checkbox" name="docs" value="${u.doc}" id="cb_${u.key}"> จะนำส่ง / แนบแล้ว</label>` : `<span style="font-size:.88rem;color:var(--muted)">${u.hint}</span>`}
+    </div>
+    <div class="up-act">
+      <label class="filebtn"><input type="file" data-key="${u.key}" accept="${u.imageOnly ? 'image/jpeg,image/png,image/*' : 'image/jpeg,image/png,image/*,application/pdf'}">เลือกไฟล์</label>
+      <span class="up-name" id="fn_${u.key}">ยังไม่ได้เลือก</span>
+      <button type="button" class="up-x hidden" id="rm_${u.key}" title="ลบไฟล์">✕</button>
+    </div>
+  </div>`).join('');
+
+function compressImage(file, maxSide, quality){
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, maxSide / Math.max(img.width, img.height));
+      const w = Math.round(img.width * s), h = Math.round(img.height * s);
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url); resolve(c.toDataURL('image/jpeg', quality));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('อ่านรูปนี้ไม่ได้ กรุณาใช้ไฟล์ JPG หรือ PNG')); };
+    img.src = url;
+  });
+}
+const readAsDataURL = file => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(new Error('อ่านไฟล์ไม่ได้')); r.readAsDataURL(file); });
+
+function clearUpload(key){
+  delete uploads[key];
+  const u = UPLOADS.find(x => x.key === key);
+  $('#th_' + key).textContent = u.imageOnly ? 'รูป' : 'ไฟล์';
+  const fn = $('#fn_' + key); fn.textContent = 'ยังไม่ได้เลือก'; fn.className = 'up-name';
+  $('#rm_' + key).classList.add('hidden');
+  form.querySelector(`input[data-key="${key}"]`).value = '';
+}
+
+form.querySelectorAll('input[type=file][data-key]').forEach(inp => inp.addEventListener('change', async () => {
+  const key = inp.dataset.key, file = inp.files[0], u = UPLOADS.find(x => x.key === key);
+  const fn = $('#fn_' + key);
+  if (!file) return;
+  const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+  const isImg = file.type.startsWith('image/') || /\.(jpe?g|png|heic|heif)$/i.test(file.name);
+  try {
+    if (u.imageOnly && !isImg) throw new Error('ช่องนี้รับเฉพาะไฟล์รูปภาพ');
+    if (!isPdf && !isImg) throw new Error('รองรับเฉพาะรูปภาพหรือ PDF');
+    fn.textContent = 'กำลังเตรียมไฟล์...'; fn.className = 'up-name';
+    let dataUrl, mimeType;
+    if (isPdf) {
+      if (file.size > MAX_BYTES) throw new Error('PDF ใหญ่เกิน 5 MB กรุณาย่อไฟล์ก่อน');
+      dataUrl = await readAsDataURL(file); mimeType = 'application/pdf';
+    } else {
+      if (file.size > 25 * 1024 * 1024) throw new Error('รูปใหญ่เกินไป');
+      dataUrl = await compressImage(file, u.imageOnly ? 800 : 2000, 0.82); mimeType = 'image/jpeg';
+    }
+    const data = dataUrl.split(',')[1];
+    if (data.length * 0.75 > MAX_BYTES) throw new Error('ไฟล์ใหญ่เกิน 5 MB');
+    uploads[key] = { name: file.name, mimeType, data, dataUrl };
+    $('#th_' + key).innerHTML = isPdf ? 'PDF' : `<img src="${dataUrl}" alt="">`;
+    fn.textContent = '✓ ' + file.name; fn.className = 'up-name ok';
+    $('#rm_' + key).classList.remove('hidden');
+    if (u.doc) $('#cb_' + key).checked = true;
+  } catch (err) {
+    clearUpload(key);
+    fn.textContent = err.message; fn.className = 'up-name bad';
+  }
+}));
+UPLOADS.forEach(u => $('#rm_' + u.key).addEventListener('click', () => clearUpload(u.key)));
+
+/* แสดง/ซ่อนช่องตามตัวเลือก */
+function toggle(name, value, boxId){
+  form.querySelectorAll(`[name="${name}"]`).forEach(r => r.addEventListener('change', () => {
+    const v = form.querySelector(`[name="${name}"]:checked`)?.value;
+    $(boxId).classList.toggle('hidden', v !== value);
+  }));
+}
+toggle('title_th', 'อื่น ๆ', '#titleOtherBox');
+toggle('work_status', 'ทำงานแล้ว', '#workBox');
+toggle('contact_addr', 'อื่น ๆ', '#contactOtherBox');
+toggle('ba_honors', 'ได้รับเกียรตินิยม', '#honorsBox');
+
+/* คำนวณอายุอัตโนมัติจากวันเกิด */
+form.dob.addEventListener('change', () => {
+  const d = new Date(form.dob.value); if (isNaN(d)) return;
+  const t = new Date(); let a = t.getFullYear() - d.getFullYear();
+  if (t < new Date(t.getFullYear(), d.getMonth(), d.getDate())) a--;
+  form.age.value = a;
+});
+
+/* รวบรวมข้อมูลจากฟอร์ม */
+function collect(){
+  const fd = new FormData(form), d = {};
+  for (const [k, v] of fd.entries()) d[k] = d[k] ? d[k] + ', ' + v : String(v).trim();
+  ['fname_en','lname_en'].forEach(k => d[k] = (d[k]||'').toUpperCase());
+  return d;
+}
+
+/* ตรวจช่องบังคับ */
+function validate(){
+  let firstBad = null, msgs = [];
+  form.querySelectorAll('.invalid').forEach(e => e.classList.remove('invalid'));
+  const need = (ok, el, msg) => { if (!ok){ msgs.push(msg); if (el){ el.classList.add('invalid'); firstBad = firstBad || el; } } };
+  need(form.querySelector('[name=major]:checked'), form.querySelector('[name=major]').closest('.card'), 'เลือกกลุ่มวิชาที่สมัคร');
+  need(form.querySelector('[name=title_th]:checked'), null, 'เลือกคำนำหน้าชื่อ');
+  ['fname_th','lname_th','title_en','fname_en','lname_en','dob','phone'].forEach(n => need(form[n].value.trim(), form[n], ''));
+  need(/^\S+@\S+\.\S+$/.test(form.email.value.trim()), form.email, 'กรอกอีเมลให้ถูกต้อง');
+  need(form.consent_pdpa.checked && form.certify.checked, null, 'ติ๊กยินยอมและรับรองข้อมูลท้ายฟอร์ม');
+  const box = $('#formErr');
+  if (msgs.length){
+    const named = [...new Set(msgs.filter(Boolean))];
+    if (msgs.some(m => !m)) named.push('กรอกช่องที่มีกรอบสีแดงให้ครบ');
+    box.textContent = 'กรุณาตรวจสอบ: ' + named.join(' / ');
+    box.classList.remove('hidden');
+    (firstBad || box).scrollIntoView({behavior:'smooth', block:'center'});
+    return false;
+  }
+  box.classList.add('hidden'); return true;
+}
+
+/* ส่งใบสมัคร */
+let lastData = null, lastNo = '';
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!validate()) return;
+  const d = collect();
+  if (d.website) return; // บอต
+  const nFiles = Object.keys(uploads).length;
+  const btn = $('#submitBtn'); btn.disabled = true;
+  btn.textContent = nFiles ? `กำลังส่งใบสมัครและอัปโหลด ${nFiles} ไฟล์...` : 'กำลังส่ง...';
+  try {
+    let appNo;
+    if (CONFIG.SCRIPT_URL) {
+      const payload = Object.assign({}, d, { files: Object.entries(uploads).map(([key, f]) => ({ key, mimeType: f.mimeType, data: f.data })) });
+      const res = await fetch(CONFIG.SCRIPT_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) });
+      const j = await res.json();
+      if (!j.ok) throw new Error(j.error || 'บันทึกไม่สำเร็จ');
+      appNo = j.appNo;
+    } else {
+      appNo = 'VL30-DEMO';
+    }
+    lastData = d; lastNo = appNo;
+    showDone(appNo);
+  } catch (err) {
+    const box = $('#formErr');
+    box.textContent = 'ส่งใบสมัครไม่สำเร็จ กรุณาลองใหม่อีกครั้ง หรือติดต่อโครงการทาง LINE (' + err.message + ')';
+    box.classList.remove('hidden');
+    btn.disabled = false; btn.textContent = 'ส่งใบสมัคร';
+  }
+});
+
+function showDone(no){
+  form.classList.add('hidden'); $('#demoBanner').classList.add('hidden');
+  $('#done').classList.remove('hidden');
+  $('#doneNo').textContent = no;
+  const hasLine = !!CONFIG.LINE_OA_URL;
+  $('#lineSection').classList.toggle('hidden', !hasLine);
+  $('#lineBtn').classList.toggle('hidden', !hasLine);
+  $('#noLineMsg').classList.toggle('hidden', hasLine);
+  if (hasLine) {
+    $('#lineBtn').href = CONFIG.LINE_OA_URL;
+    $('#lineIdText').textContent = CONFIG.LINE_OA_ID ? 'LINE ID: ' + CONFIG.LINE_OA_ID : '';
+    $('#qr').innerHTML = '';
+    if (window.QRCode) new QRCode($('#qr'), { text: CONFIG.LINE_OA_URL, width: 180, height: 180 });
+  }
+  buildPrint(lastData, no);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+$('#printBtn').addEventListener('click', () => window.print());
+
+/* ---------- สร้างเอกสารสำหรับพิมพ์ (หน้าตาใกล้เคียงใบสมัครกระดาษ) ---------- */
+const TH_M = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const thDate = iso => { const d = iso ? new Date(iso) : new Date(); return isNaN(d) ? '' : `${d.getDate()} ${TH_M[d.getMonth()]} ${d.getFullYear()+543}`; };
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function buildPrint(d, no){
+  const F = (v, w='') => `<span class="fill ${w}">${esc(v) || '&nbsp;'}</span>`;
+  const C = (on, label) => `<span class="cb">${on ? '✓' : ''}</span>${label}`;
+  const has = (k, v) => (d[k]||'').split(', ').includes(v);
+  const worked = d.work_status === 'ทำงานแล้ว';
+  let edu = '';
+  for (let i = 1; i <= 3; i++) edu += `<tr><td>${esc(d['edu'+i+'_inst'])||'&nbsp;'}</td><td>${esc(d['edu'+i+'_from'])}</td><td>${esc(d['edu'+i+'_to'])}</td><td>${esc(d['edu'+i+'_degree'])}</td><td>${esc(d['edu'+i+'_gpa'])}</td></tr>`;
+
+  $('#printDoc').innerHTML = `
+  <div class="pg">
+    <div style="display:flex;justify-content:space-between;font-size:12px"><span>https://vl.ru.ac.th</span><span>เลขที่ใบสมัคร ${F(no,'w1')}</span></div>
+    <div class="photo">${uploads.photo ? `<img src="${uploads.photo.dataUrl}" alt="">` : 'ติดรูป<br>ขนาด 1"'}</div>
+    <div class="pd-c" style="margin-right:2.8cm;margin-left:2.8cm">
+      <div class="pd-h1">ใบสมัครคัดเลือกเข้าศึกษา</div>
+      <div>โครงการพิเศษ หลักสูตรบริหารธุรกิจมหาบัณฑิต (M.B.A. for Visionary Leaders) รุ่นที่ ๓๐</div>
+      <div>มหาวิทยาลัยรามคำแหง ภาค ๒ ปีการศึกษา ๒๕๖๙</div>
+    </div>
+    <div style="margin-top:14px">กลุ่มวิชาที่สมัคร ${C(d.major?.startsWith('วิชาเอกการจัดการ'),'วิชาเอกการจัดการ (เรียนวันเสาร์)')} ${C(d.major?.startsWith('วิชาเอกการตลาด'),'วิชาเอกการตลาด (เรียนวันอาทิตย์)')}</div>
+    <div>ค่าธรรมเนียมการศึกษา : หลักสูตร ๑๙๙,๐๐๐ บาท (ศึกษาดูงาน ณ สาธารณรัฐประชาชนจีน)</div>
+
+    <div class="sec">๑. รายละเอียดส่วนตัว</div>
+    <div class="ln">1.1 ชื่อ ${C(d.title_th==='นาย','นาย')}${C(d.title_th==='นาง','นาง')}${C(d.title_th==='นางสาว','นางสาว')}${C(d.title_th==='อื่น ๆ','อื่น ๆ ระบุ')} ${F(d.title_th_other)}</div>
+    <div class="ln">ชื่อ ${F(d.fname_th,'w2')} นามสกุล ${F(d.lname_th,'w2')} ชื่อเล่น ${F(d.nickname)}</div>
+    <div class="ln">NAME ${C(d.title_en==='MR.','MR.')}${C(d.title_en==='MRS.','MRS.')}${C(d.title_en==='MS.','MS.')}${C(d.title_en==='OTHER','OTHER')} FIRST NAME ${F(d.fname_en,'w2')} LAST NAME ${F(d.lname_en,'w2')}</div>
+    <div class="ln">1.2 วัน/เดือน/ปีเกิด ${F(thDate(d.dob),'w2')} สถานที่เกิด (จังหวัด) ${F(d.birth_province,'w1')} อายุ ${F(d.age)} ปี</div>
+    <div class="ln">1.3 ที่อยู่ปัจจุบัน เลขที่ ${F(d.addr_no)} หมู่บ้าน ${F(d.addr_village,'w1')} ซอย ${F(d.addr_soi)} ถนน ${F(d.addr_road)}</div>
+    <div class="ln">แขวง/ตำบล ${F(d.addr_subdistrict,'w1')} เขต/อำเภอ ${F(d.addr_district,'w1')} จังหวัด ${F(d.addr_province,'w1')} รหัสไปรษณีย์ ${F(d.addr_postcode)}</div>
+    <div class="ln">โทรศัพท์/มือถือ ${F(d.phone,'w1')} E-mail ${F(d.email,'w2')} ID Line ${F(d.line_id)}</div>
+    <div class="ln">1.4 ปัจจุบันผู้สมัคร ${C(d.work_status==='ยังไม่ได้ทำงาน','ยังไม่ได้ทำงาน')} ${C(worked,'ทำงานแล้ว')} ${F(worked?d.work_years:'')} ปี ตำแหน่ง ${F(worked?d.work_position:'','w2')} เงินเดือน ${F(worked?d.work_salary:'')} บาท</div>
+    <div class="ln">ชื่อที่ทำงานปัจจุบัน ${F(worked?d.work_name:'','w3')} เลขที่ ${F(worked?d.work_no:'')}</div>
+    <div class="ln">ถนน ${F(worked?d.work_road:'')} แขวง/ตำบล ${F(worked?d.work_subdistrict:'','w1')} เขต/อำเภอ ${F(worked?d.work_district:'','w1')}</div>
+    <div class="ln">จังหวัด ${F(worked?d.work_province:'','w1')} รหัสไปรษณีย์ ${F(worked?d.work_postcode:'')} โทรศัพท์ ${F(worked?d.work_phone:'','w1')}</div>
+    <div class="ln">1.5 ที่อยู่ที่สามารถติดต่อได้สะดวก ${C(d.contact_addr==='เหมือนข้อ 1.3','เหมือนข้อ 1.3')} ${C(d.contact_addr==='เหมือนข้อ 1.4','เหมือนข้อ 1.4')} ${C(d.contact_addr==='อื่น ๆ','อื่น ๆ')} ${F(d.contact_addr==='อื่น ๆ'?d.contact_addr_other:'','w3')}</div>
+
+    <div class="sec">2. คุณวุฒิของผู้สมัคร</div>
+    <div class="ln">2.1 ประวัติการศึกษา</div>
+    <table class="pt"><tr><th>โรงเรียน / วิทยาลัย /<br>มหาวิทยาลัยที่เคยศึกษา</th><th>จาก พ.ศ.</th><th>ถึง พ.ศ.</th><th>ประกาศนียบัตร<br>ชื่อปริญญา และสาขาที่สำเร็จ</th><th>คะแนนเฉลี่ย</th></tr>${edu}</table>
+  </div>
+
+  <div class="pg">
+    <div class="pd-c">-2-</div>
+    <div class="ln">2.2 การศึกษาระดับปริญญาตรี วิชาเอก สาขา ${F(d.ba_major,'w2')} วิชาโท สาขา ${F(d.ba_minor,'w2')}</div>
+    <div class="ln">${C(d.ba_honors==='ได้รับเกียรตินิยม','ได้รับเกียรตินิยมอันดับ')} ${F(d.ba_honors_rank)} ${C(d.ba_honors==='ไม่ได้รับเกียรตินิยม','ไม่ได้รับเกียรตินิยม')} คะแนนเฉลี่ย GPA = ${F(d.ba_gpa)}</div>
+    <div class="sec">3. บุคคลอ้างอิง (บุคคลที่รู้จักคุ้นเคย หรืออ้างอิงได้พร้อมที่อยู่และเบอร์โทรศัพท์)</div>
+    <div class="ln">3.1 ${F(d.ref1,'wf')}</div><div class="ln">3.2 ${F(d.ref2,'wf')}</div>
+    <div class="sec">4. มูลเหตุจูงใจที่เข้าศึกษา</div>
+    <div class="ln">4.1 ${F(d.motive1,'wf')}</div><div class="ln">4.2 ${F(d.motive2,'wf')}</div><div class="ln">4.3 ${F(d.motive3,'wf')}</div>
+    <div class="sec">๕. ได้รับข้อมูลการเปิดรับสมัครมาจากที่ใด</div>
+    <div class="ln">${C(has('source','Google'),'1. Google')}<br>${C(has('source','Facebook | Instagram | Tiktok'),'2. Facebook | Instagram | Tiktok')}<br>${C(has('source','Website : www.vl.ru.ac.th'),'3. Website : www.vl.ru.ac.th')}<br>${C(has('source','Website : www.mba-vl-ru.com'),'๔. Website : www.mba-vl-ru.com')}<br>${C(has('source','ศิษย์เก่า รุ่นพี่ฯลฯ'),'๕. ศิษย์เก่า รุ่นพี่ฯลฯ')}</div>
+    <div class="sec">๖. เอกสารสำคัญที่นำส่งพร้อมใบสมัคร</div>
+    <div class="ln">${C(has('docs','สำเนาปริญญาบัตร หรือ สำเนาใบรับรองสภา 1 ฉบับ'),'1. สำเนาปริญญาบัตร หรือ สำเนาใบรับรองสภา 1 ฉบับ')}<br>${C(has('docs','สำเนาใบแสดงผลการศึกษาชั้นปริญญาตรี 1 ฉบับ'),'2. สำเนาใบแสดงผลการศึกษาชั้นปริญญาตรี 1 ฉบับ')}<br>${C(has('docs','สำเนาบัตรประจำตัวประชาชน หรือบัตรประจำตัวข้าราชการ 1 ฉบับ'),'3. สำเนาบัตรประจำตัวประชาชน หรือบัตรประจำตัวข้าราชการ 1 ฉบับ')}</div>
+    <div style="margin-top:10px;text-indent:2.5em">ขอรับรองว่า ข้าพเจ้าเป็นผู้มีคุณสมบัติครบถ้วนตามประกาศของมหาวิทยาลัยฯ และข้อความที่ข้าพเจ้ากรอกข้างบนนี้ พร้อมทั้งหลักฐานที่ใช้สมัครทั้งหมดถูกต้องตรงกับความเป็นจริงทุกประการ</div>
+    <div class="sig">ลงชื่อ.......................................................ผู้สมัครเข้าศึกษา<br>
+      (${F((d.title_th==='อื่น ๆ'?d.title_th_other:d.title_th||'')+(d.fname_th||'')+' '+(d.lname_th||''),'w2')})<br>
+      วันที่ ${F(thDate(),'w2')}</div>
+    <div class="hr"></div>
+    <div style="text-indent:2.5em">ได้ตรวจสอบหนังสือสำคัญแสดงคุณวุฒิและเอกสารประกอบใบสมัครครบถ้วนถูกต้องตามที่ระบุข้างต้นแล้ว</div>
+    <div class="sig">ลงชื่อ.......................................................ผู้ตรวจสอบหลักฐาน<br>
+      (.......................................................)<br>วันที่..........................................................</div>
+  </div>`;
+}
+</script>
+</body>
+</html>
