@@ -62,6 +62,12 @@ table.edu td{padding:3px}
   table.edu td:first-child,table.edu td:nth-child(4){grid-column:span 2}
 }
 .hidden{display:none!important}
+.dobrow{display:grid;grid-template-columns:1fr 1.6fr 1.3fr;gap:6px}
+.dobrow select{padding:9px 6px}
+.dobrow.invalid select{border-color:var(--err);background:#fff6f6}
+.savehint{font-size:.88rem;color:var(--muted);margin-top:10px}
+#imgFallback{margin-top:14px}
+#imgFallback img{width:100%;max-width:420px;border:1px solid var(--line);border-radius:6px;margin:6px auto;display:block}
 .inapp{background:#e8f0fe;border:1px solid #b6ccf5;color:#1a3d7c;padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:.92rem}
 .warnbox{background:#fff4e5;border:1px solid #f2c48a;color:#7a4a00;padding:10px 14px;border-radius:8px;margin:12px auto 0;max-width:520px;font-size:.92rem;text-align:left}
 #pdfStage{position:fixed;left:-10000px;top:0;background:#fff;font-size:13.5px;line-height:1.5;color:#000}
@@ -180,7 +186,9 @@ table.pt th{font-weight:600;text-align:center}
 
   <h3>1.2 วันเกิด</h3>
   <div class="grid">
-    <div class="c4"><label class="f">วัน/เดือน/ปีเกิด <span class="req">*</span></label><input type="date" name="dob" required></div>
+    <div class="c4"><label class="f">วัน/เดือน/ปีเกิด <span class="req">*</span></label>
+      <div class="dobrow"><select id="dob_d" aria-label="วัน"></select><select id="dob_m" aria-label="เดือน"></select><select id="dob_y" aria-label="ปี พ.ศ."></select></div>
+      <input type="hidden" name="dob"></div>
     <div class="c4"><label class="f">สถานที่เกิด (จังหวัด)</label><input type="text" name="birth_province"></div>
     <div class="c4"><label class="f">อายุ (ปี)</label><input type="number" name="age" min="15" max="99"></div>
   </div>
@@ -331,8 +339,14 @@ table.pt th{font-weight:600;text-align:center}
     <div class="btnrow">
       <a id="lineBtn" class="btn-line" href="#" target="_blank" rel="noopener">เพิ่มเพื่อน LINE</a>
       <button class="btn btn-ghost" id="printBtn" type="button">พิมพ์ใบสมัคร</button>
-      <button class="btn btn-ghost" id="pdfBtn" type="button">ดาวน์โหลดใบสมัคร (PDF)</button>
+      <button class="btn btn-ghost" id="pdfBtn" type="button" disabled>กำลังเตรียมไฟล์...</button>
+      <button class="btn btn-ghost" id="imgBtn" type="button" disabled>บันทึกเป็นรูปภาพ</button>
       <button class="btn btn-ghost" id="homeBtn" type="button">กลับหน้าแรก</button>
+    </div>
+    <div class="savehint" id="saveHint"></div>
+    <div id="imgFallback" class="hidden">
+      <p class="savehint"><b>กดค้างที่รูป</b> แล้วเลือก “บันทึกรูปภาพ” หรือ “เพิ่มไปยังรูปภาพ”</p>
+      <div id="imgFallbackList"></div>
     </div>
   </div>
 </div>
@@ -460,13 +474,31 @@ toggle('work_status', 'ทำงานแล้ว', '#workBox');
 toggle('contact_addr', 'อื่น ๆ', '#contactOtherBox');
 toggle('ba_honors', 'ได้รับเกียรตินิยม', '#honorsBox');
 
-/* คำนวณอายุอัตโนมัติจากวันเกิด */
-form.dob.addEventListener('change', () => {
-  const d = new Date(form.dob.value); if (isNaN(d)) return;
-  const t = new Date(); let a = t.getFullYear() - d.getFullYear();
-  if (t < new Date(t.getFullYear(), d.getMonth(), d.getDate())) a--;
-  form.age.value = a;
-});
+/* วันเกิดแบบ วัน / เดือน / ปี พ.ศ. (ไม่ใช้ตัวเลือกวันที่ของมือถือ) แล้วคำนวณอายุอัตโนมัติ */
+(function(){
+  const TH_MON = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+  const nowBE = new Date().getFullYear() + 543;
+  const dd = $('#dob_d'), mm = $('#dob_m'), yy = $('#dob_y');
+  dd.innerHTML = '<option value="">วัน</option>' + Array.from({length:31}, (_, i) => `<option value="${i+1}">${i+1}</option>`).join('');
+  mm.innerHTML = '<option value="">เดือน</option>' + TH_MON.map((m, i) => `<option value="${i+1}">${m}</option>`).join('');
+  let ys = '<option value="">ปี พ.ศ.</option>';
+  for (let y = nowBE - 18; y >= 2470; y--) ys += `<option value="${y}">${y}</option>`;
+  yy.innerHTML = ys;
+  function update(){
+    const d = +dd.value, m = +mm.value, yBE = +yy.value;
+    form.dob.value = '';
+    if (!d || !m || !yBE) return;
+    const y = yBE - 543, maxD = new Date(y, m, 0).getDate();
+    if (d > maxD) { dd.value = String(maxD); }
+    const day = +dd.value;
+    form.dob.value = `${y}-${String(m).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+    const t = new Date(); let a = t.getFullYear() - y;
+    if (t.getMonth() + 1 < m || (t.getMonth() + 1 === m && t.getDate() < day)) a--;
+    form.age.value = a;
+    $('.dobrow').classList.remove('invalid');
+  }
+  [dd, mm, yy].forEach(el => el.addEventListener('change', update));
+})();
 
 /* รวบรวมข้อมูลจากฟอร์ม */
 function collect(){
@@ -483,7 +515,8 @@ function validate(){
   const need = (ok, el, msg) => { if (!ok){ msgs.push(msg); if (el){ el.classList.add('invalid'); firstBad = firstBad || el; } } };
   need(form.querySelector('[name=major]:checked'), form.querySelector('[name=major]').closest('.card'), 'เลือกกลุ่มวิชาที่สมัคร');
   need(form.querySelector('[name=title_th]:checked'), null, 'เลือกคำนำหน้าชื่อ');
-  ['fname_th','lname_th','title_en','fname_en','lname_en','dob','phone'].forEach(n => need(form[n].value.trim(), form[n], ''));
+  ['fname_th','lname_th','title_en','fname_en','lname_en','phone'].forEach(n => need(form[n].value.trim(), form[n], ''));
+  need(form.dob.value, $('.dobrow'), 'เลือกวัน เดือน ปีเกิดให้ครบ');
   need(/^\S+@\S+\.\S+$/.test(form.email.value.trim()), form.email, 'กรอกอีเมลให้ถูกต้อง');
   need(form.consent_pdpa.checked && form.certify.checked, null, 'ติ๊กยินยอมและรับรองข้อมูลท้ายฟอร์ม');
   const box = $('#formErr');
@@ -549,15 +582,22 @@ function showDone(no){
     if (window.QRCode) new QRCode($('#qr'), { text: CONFIG.LINE_OA_URL, width: 180, height: 180 });
   }
   buildPrint(lastData, no);
+  prepareFiles(no);
   window.scrollTo({top:0, behavior:'smooth'});
 }
 $('#printBtn').addEventListener('click', () => window.print());
 
-/* ดาวน์โหลดใบสมัครเป็น PDF (ใช้ได้แม้ในเบราว์เซอร์ของแอปที่สั่งพิมพ์ไม่ได้) */
+/* บันทึกใบสมัครลงเครื่อง: มือถือใช้เมนูแชร์ (บันทึกไปยังไฟล์/รูปภาพ ส่งไลน์ พิมพ์) คอมพิวเตอร์ดาวน์โหลดตรง
+   เตรียมไฟล์ไว้ก่อนตั้งแต่หน้าส่งสำเร็จขึ้น เพราะ iPhone เปิดเมนูแชร์ได้เฉพาะทันทีที่ผู้ใช้กดปุ่ม */
+const IS_MOBILE = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
 const loadScript = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('โหลดไม่สำเร็จ')); document.head.appendChild(s); });
-$('#pdfBtn').addEventListener('click', async () => {
-  const btn = $('#pdfBtn'), label = btn.textContent;
-  btn.disabled = true; btn.textContent = 'กำลังสร้าง PDF...';
+const canvasToBlob = (c, type, q) => new Promise(r => c.toBlob(r, type, q));
+let saveFiles = null;
+
+async function prepareFiles(no){
+  const pdfBtn = $('#pdfBtn'), imgBtn = $('#imgBtn');
+  saveFiles = null;
+  pdfBtn.disabled = imgBtn.disabled = true; pdfBtn.textContent = 'กำลังเตรียมไฟล์...';
   try {
     if (!window.html2canvas) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
     if (!window.jspdf) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
@@ -566,25 +606,54 @@ $('#pdfBtn').addEventListener('click', async () => {
     stage.innerHTML = $('#printDoc').innerHTML;
     await Promise.all([...stage.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
     const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
-    const pages = stage.querySelectorAll('.pg');
+    const pages = stage.querySelectorAll('.pg'), imgs = [];
     for (let i = 0; i < pages.length; i++) {
       const canvas = await window.html2canvas(pages[i], { scale: 2, backgroundColor: '#ffffff', useCORS: true });
       const h = Math.min(297, canvas.height * 210 / canvas.width);
       if (i) pdf.addPage();
       pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 210, h);
+      const blob = await canvasToBlob(canvas, 'image/jpeg', 0.92);
+      imgs.push(new File([blob], `ใบสมัคร_${no}_หน้า${i + 1}.jpg`, { type: 'image/jpeg' }));
     }
     stage.innerHTML = '';
-    pdf.save('ใบสมัคร_' + lastNo + '.pdf');
+    const pdfFile = new File([pdf.output('blob')], `ใบสมัคร_${no}.pdf`, { type: 'application/pdf' });
+    saveFiles = { pdf: pdfFile, imgs };
+    pdfBtn.disabled = imgBtn.disabled = false;
+    pdfBtn.textContent = 'บันทึกใบสมัคร (PDF)';
+    $('#saveHint').textContent = IS_MOBILE ? 'กดบันทึกแล้วเลือก “บันทึกไปยังไฟล์” “บันทึกรูปภาพ” หรือส่งเข้าไลน์ของตัวเองก็ได้' : '';
   } catch (err) {
-    alert('สร้าง PDF ไม่สำเร็จ กรุณาเปิดหน้านี้ใน Safari หรือ Chrome แล้วกดพิมพ์ใบสมัคร');
+    pdfBtn.textContent = 'สร้างไฟล์ไม่สำเร็จ';
+    $('#saveHint').textContent = 'กรุณาเปิดหน้านี้ใน Safari หรือ Chrome แล้วกดพิมพ์ใบสมัคร';
   }
-  btn.disabled = false; btn.textContent = label;
-});
+}
+
+function downloadFile(f){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+function showImageFallback(){
+  $('#imgFallbackList').innerHTML = '';
+  saveFiles.imgs.forEach(f => { const im = document.createElement('img'); im.src = URL.createObjectURL(f); im.alt = f.name; $('#imgFallbackList').appendChild(im); });
+  $('#imgFallback').classList.remove('hidden');
+  $('#imgFallback').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+async function saveOut(files, isImages){
+  if (!saveFiles) return;
+  if (IS_MOBILE && navigator.canShare && navigator.canShare({ files })) {
+    try { await navigator.share({ files, title: 'ใบสมัคร ' + lastNo }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  if (IS_MOBILE && (IN_APP || isImages)) { showImageFallback(); return; } // แอปที่ดาวน์โหลดไม่ได้: ให้กดค้างบันทึกรูปแทน
+  files.forEach(downloadFile);
+}
+$('#pdfBtn').addEventListener('click', () => saveFiles && saveOut([saveFiles.pdf], false));
+$('#imgBtn').addEventListener('click', () => saveFiles && saveOut(saveFiles.imgs, true));
 $('#homeBtn').addEventListener('click', () => { window.location.href = window.location.pathname; });
 
 /* ---------- สร้างเอกสารสำหรับพิมพ์ (หน้าตาใกล้เคียงใบสมัครกระดาษ) ---------- */
 const TH_M = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
-const thDate = iso => { const d = iso ? new Date(iso) : new Date(); return isNaN(d) ? '' : `${d.getDate()} ${TH_M[d.getMonth()]} ${d.getFullYear()+543}`; };
+const thDate = iso => { const d = iso ? new Date(iso + 'T00:00:00') : new Date(); return isNaN(d) ? '' : `${d.getDate()} ${TH_M[d.getMonth()]} ${d.getFullYear()+543}`; };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function buildPrint(d, no){
   const F = (v, w='') => `<span class="fill ${w}">${esc(v) || '&nbsp;'}</span>`;
