@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ใบสมัคร M.B.A. for Visionary Leaders รุ่นที่ 30</title>
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -18,6 +19,7 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.55}
 header.top{background:var(--navy);color:#fff;padding:28px 16px 22px;text-align:center;border-bottom:4px solid var(--gold)}
+.toplogo{width:92px;height:92px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);margin-bottom:10px;background:#fff}
 header.top h1{margin:0 0 4px;font-size:1.45rem}
 header.top p{margin:2px 0;opacity:.9}
 .wrap{max-width:860px;margin:0 auto;padding:18px 14px 60px}
@@ -113,6 +115,7 @@ table.pt th{font-weight:600;text-align:center}
 <body>
 
 <header class="top">
+  <img class="toplogo" src="logo-blue.png" alt="RU-M.B.A. Visionary Leaders">
   <h1>ใบสมัครคัดเลือกเข้าศึกษา</h1>
   <p>โครงการพิเศษ หลักสูตรบริหารธุรกิจมหาบัณฑิต (M.B.A. for Visionary Leaders) รุ่นที่ 30</p>
   <p>มหาวิทยาลัยรามคำแหง ภาค 2 ปีการศึกษา 2569</p>
@@ -325,8 +328,8 @@ table.pt th{font-weight:600;text-align:center}
    ====================================================== */
 const CONFIG = {
   SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbyZa_MG0oCQkpCj8eb6WaE_RSuvKDs5AmONmcgIQ1I2BCjDdoYV0aCFuIJ5-OFqp0r1aA/exec',                         // ลิงก์ Web app ของ Google Apps Script (ลงท้ายด้วย /exec)
-  LINE_OA_URL: '',   // ลิงก์เพิ่มเพื่อน LINE OA ของโครงการ เช่น https://lin.ee/xxxx (เว้นว่าง = ซ่อนส่วนแอดไลน์)
-  LINE_OA_ID: ''     // LINE ID ที่จะแสดงใต้ QR เช่น @vlru
+  LINE_OA_URL: 'https://lin.ee/zBl9zez',   // ลิงก์เพิ่มเพื่อน LINE OA ของโครงการ เช่น https://lin.ee/xxxx (เว้นว่าง = ซ่อนส่วนแอดไลน์)
+  LINE_OA_ID: '@jix8061g'     // LINE ID ที่จะแสดงใต้ QR เช่น @vlru
 };
 
 const $ = s => document.querySelector(s);
@@ -542,6 +545,7 @@ function buildPrint(d, no){
     <div style="display:flex;justify-content:space-between;font-size:12px"><span>https://vl.ru.ac.th</span><span>เลขที่ใบสมัคร ${F(no,'w1')}</span></div>
     <div class="photo">${uploads.photo ? `<img src="${uploads.photo.dataUrl}" alt="">` : 'ติดรูป<br>ขนาด 1"'}</div>
     <div class="pd-c" style="margin-right:2.8cm;margin-left:2.8cm">
+      <img src="logo-black.png" alt="" style="width:2cm;height:2cm;display:block;margin:0 auto 4px">
       <div class="pd-h1">ใบสมัครคัดเลือกเข้าศึกษา</div>
       <div>โครงการพิเศษ หลักสูตรบริหารธุรกิจมหาบัณฑิต (M.B.A. for Visionary Leaders) รุ่นที่ ๓๐</div>
       <div>มหาวิทยาลัยรามคำแหง ภาค ๒ ปีการศึกษา ๒๕๖๙</div>
