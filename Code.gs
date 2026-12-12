@@ -90,17 +90,25 @@ function doPost(e) {
     lock.releaseLock(); locked = false;
 
     // บันทึกไฟล์แนบลง Drive แล้วใส่ลิงก์ในแถวเดียวกัน
-    let saved = { folderUrl: '', links: {} };
+    let saved = { folderUrl: '', links: {}, errors: [] };
     try {
       saved = saveFiles_(appNo, d, files);
       if (saved.folderUrl) {
         sh.getRange(rowNo, FILE_COL, 1, FILE_SLOTS.length + 1)
           .setValues([[saved.folderUrl].concat(FILE_SLOTS.map(s => saved.links[s[0]] || ''))]);
       }
-    } catch (err) { console.error('save files failed: ' + err); }
+    } catch (err) {
+      saved.errors.push(String(err));
+      console.error('save files failed: ' + err);
+    }
+    const filesSaved = Object.keys(saved.links).length;
+    if (files.length && filesSaved < files.length) {
+      const note = 'ไฟล์แนบบันทึกได้ ' + filesSaved + '/' + files.length + (saved.errors.length ? ' : ' + saved.errors.join(' | ') : '');
+      sh.getRange(rowNo, FILE_COL + FILE_SLOTS.length + 2).setValue(note.slice(0, 500)); // คอลัมน์ "หมายเหตุเจ้าหน้าที่"
+    }
 
     try { notify_(appNo, d, sh, saved); } catch (err) { console.error('notify failed: ' + err); }
-    return json_({ ok: true, appNo: appNo });
+    return json_({ ok: true, appNo: appNo, filesReceived: files.length, filesSaved: filesSaved });
   } catch (err) {
     return json_({ ok: false, error: String(err) });
   } finally {
@@ -132,15 +140,16 @@ function getRootFolder_() {
 }
 
 function saveFiles_(appNo, d, files) {
-  const out = { folderUrl: '', links: {} };
+  const out = { folderUrl: '', links: {}, errors: [] };
   const valid = files.filter(f => f && f.data && ALLOWED_TYPES.indexOf(f.mimeType) > -1 && FILE_SLOTS.some(s => s[0] === f.key));
+  if (files.length && !valid.length) out.errors.push('ไฟล์ไม่อยู่ในรูปแบบที่รองรับ');
   if (!valid.length) return out;
   const name = (appNo + ' ' + (d.fname_th || '') + ' ' + (d.lname_th || '')).trim();
   const folder = getRootFolder_().createFolder(name);
   valid.forEach(f => {
     const slot = FILE_SLOTS.find(s => s[0] === f.key);
     const bytes = Utilities.base64Decode(f.data);
-    if (bytes.length > MAX_FILE_BYTES) return;
+    if (bytes.length > MAX_FILE_BYTES) { out.errors.push(slot[1] + ' ใหญ่เกินกำหนด'); return; }
     const ext = f.mimeType === 'application/pdf' ? 'pdf' : (f.mimeType === 'image/png' ? 'png' : 'jpg');
     const file = folder.createFile(Utilities.newBlob(bytes, f.mimeType, appNo + '_' + slot[1] + '.' + ext));
     out.links[f.key] = file.getUrl();
@@ -173,13 +182,15 @@ function notify_(appNo, d, sh, saved) {
   const filesHtml = saved.folderUrl
     ? `<p style="margin:10px 0 2px"><b>ไฟล์แนบ</b> (<a href="${saved.folderUrl}">เปิดโฟลเดอร์</a>)</p><ul style="margin:0 0 12px">${fileList}</ul>`
     : `<p style="margin:10px 0 12px"><b>ไฟล์แนบ:</b> ไม่ได้อัปโหลด</p>`;
+  const errHtml = (saved.errors && saved.errors.length)
+    ? `<p style="color:#c62828;margin:0 0 12px"><b>⚠ บันทึกไฟล์แนบมีปัญหา:</b> ${esc_(saved.errors.join(' | '))}</p>` : '';
 
   const html = `<div style="font-family:Tahoma,sans-serif;font-size:14px">
     <h2 style="color:#1f2f5c;margin:0 0 6px">มีผู้สมัครใหม่: ${esc_(appNo)}</h2>
     <p style="margin:0 0 4px"><b>${esc_(name)}</b> — ${esc_(d.major || '')}</p>
     <p style="margin:0 0 4px">โทร ${esc_(d.phone || '')} · อีเมล ${esc_(d.email || '')} · LINE ${esc_(d.line_id || '-')}</p>
     <p style="margin:0"><a href="${sheetUrl}">เปิด Google Sheet รายชื่อผู้สมัคร</a></p>
-    ${filesHtml}
+    ${filesHtml}${errHtml}
     <table style="border-collapse:collapse;font-size:13px">${rows}</table></div>`;
 
   const opts = { to: CONFIG.STAFF_EMAILS, subject: `[VL30] ผู้สมัครใหม่ ${appNo} ${name}`, htmlBody: html, name: 'ระบบรับสมัคร VL30' };

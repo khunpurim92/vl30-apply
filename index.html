@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ใบสมัคร M.B.A. for Visionary Leaders รุ่นที่ 30</title>
+<script>
+/* เปิดจากในแอป LINE: สั่งให้เปิดใหม่ใน Safari/Chrome (เบราว์เซอร์ในแอปพิมพ์เอกสารไม่ได้) */
+(function(){
+  try {
+    if (/\bLine\//i.test(navigator.userAgent) && !/[?&]openExternalBrowser=1/.test(location.search)) {
+      location.replace(location.pathname + (location.search ? location.search + '&' : '?') + 'openExternalBrowser=1' + location.hash);
+    }
+  } catch (e) {}
+})();
+</script>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
@@ -52,6 +62,11 @@ table.edu td{padding:3px}
   table.edu td:first-child,table.edu td:nth-child(4){grid-column:span 2}
 }
 .hidden{display:none!important}
+.inapp{background:#e8f0fe;border:1px solid #b6ccf5;color:#1a3d7c;padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:.92rem}
+.warnbox{background:#fff4e5;border:1px solid #f2c48a;color:#7a4a00;padding:10px 14px;border-radius:8px;margin:12px auto 0;max-width:520px;font-size:.92rem;text-align:left}
+#pdfStage{position:fixed;left:-10000px;top:0;background:#fff;font-size:13.5px;line-height:1.5;color:#000}
+#pdfStage .pg{width:182mm;padding:12mm 14mm;box-sizing:content-box;background:#fff;page-break-after:auto}
+#pdfStage .photo{right:14mm;top:calc(12mm + 34px)}
 .up-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
 .up-row:first-child{border-top:0}
 .up-info{flex:1;min-width:220px}
@@ -122,6 +137,7 @@ table.pt th{font-weight:600;text-align:center}
 </header>
 
 <div class="wrap">
+<div id="inappBanner" class="inapp hidden">กำลังเปิดในแอป (เช่น Facebook หรือ LINE) ซึ่งอาจพิมพ์ใบสมัครไม่ได้ แนะนำให้กดเมนู ⋯ แล้วเลือก <b>“เปิดในเบราว์เซอร์”</b> ก่อนเริ่มกรอก หรือใช้ปุ่มดาวน์โหลด PDF หลังส่งใบสมัคร</div>
 <div id="demoBanner" class="demo hidden">โหมดทดลอง: ยังไม่ได้ใส่ลิงก์ Apps Script ใน CONFIG ข้อมูลจะยังไม่ถูกบันทึกลง Google Sheet</div>
 
 <form id="appForm" novalidate>
@@ -296,6 +312,7 @@ table.pt th{font-weight:600;text-align:center}
     <div>เลขที่ใบสมัครของท่าน</div>
     <div class="no" id="doneNo"></div>
     <p style="color:var(--muted);margin-top:0">กรุณาจดเลขที่ใบสมัครไว้</p>
+    <div id="fileWarn" class="warnbox hidden"></div>
     <div class="hr" style="border-color:var(--line);margin:18px 0"></div>
     <div id="noLineMsg" class="hidden">
       <h2 style="border:0;padding:0;text-align:center">ขั้นตอนต่อไป</h2>
@@ -313,7 +330,8 @@ table.pt th{font-weight:600;text-align:center}
     </div>
     <div class="btnrow">
       <a id="lineBtn" class="btn-line" href="#" target="_blank" rel="noopener">เพิ่มเพื่อน LINE</a>
-      <button class="btn btn-ghost" id="printBtn" type="button">พิมพ์ใบสมัคร / บันทึกเป็น PDF</button>
+      <button class="btn btn-ghost" id="printBtn" type="button">พิมพ์ใบสมัคร</button>
+      <button class="btn btn-ghost" id="pdfBtn" type="button">ดาวน์โหลดใบสมัคร (PDF)</button>
       <button class="btn btn-ghost" id="homeBtn" type="button">กลับหน้าแรก</button>
     </div>
   </div>
@@ -321,6 +339,7 @@ table.pt th{font-weight:600;text-align:center}
 </div>
 
 <div id="printDoc"></div>
+<div id="pdfStage"></div>
 
 <script>
 /* ======================================================
@@ -329,12 +348,14 @@ table.pt th{font-weight:600;text-align:center}
 const CONFIG = {
   SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbyZa_MG0oCQkpCj8eb6WaE_RSuvKDs5AmONmcgIQ1I2BCjDdoYV0aCFuIJ5-OFqp0r1aA/exec',                         // ลิงก์ Web app ของ Google Apps Script (ลงท้ายด้วย /exec)
   LINE_OA_URL: 'https://lin.ee/zBl9zez',   // ลิงก์เพิ่มเพื่อน LINE OA ของโครงการ เช่น https://lin.ee/xxxx (เว้นว่าง = ซ่อนส่วนแอดไลน์)
-  LINE_OA_ID: '@jix8061g'     // LINE ID ที่จะแสดงใต้ QR เช่น @vlru
+  LINE_OA_ID: '@mba-vl-ru'     // LINE ID ที่จะแสดงใต้ QR เช่น @vlru
 };
 
 const $ = s => document.querySelector(s);
 const form = $('#appForm');
 if (!CONFIG.SCRIPT_URL) $('#demoBanner').classList.remove('hidden');
+const IN_APP = /\bLine\/|FBAN|FBAV|FB_IAB|Instagram|Messenger|MicroMessenger|TikTok|musical_ly/i.test(navigator.userAgent);
+if (IN_APP) $('#inappBanner').classList.remove('hidden');
 
 /* ตารางประวัติการศึกษา 3 แถว */
 const eduBody = $('#eduBody');
@@ -478,7 +499,7 @@ function validate(){
 }
 
 /* ส่งใบสมัคร */
-let lastData = null, lastNo = '';
+let lastData = null, lastNo = '', lastFileWarn = '';
 form.addEventListener('submit', async e => {
   e.preventDefault();
   if (!validate()) return;
@@ -495,8 +516,11 @@ form.addEventListener('submit', async e => {
       const j = await res.json();
       if (!j.ok) throw new Error(j.error || 'บันทึกไม่สำเร็จ');
       appNo = j.appNo;
+      lastFileWarn = (nFiles && (j.filesSaved || 0) < nFiles)
+        ? `ระบบได้รับใบสมัครแล้ว แต่ไฟล์แนบบันทึกไม่ครบ (${j.filesSaved || 0} จาก ${nFiles} ไฟล์) กรุณาส่งไฟล์ที่เหลือทาง LINE ของโครงการ หรือนำมาส่งในวันสมัคร`
+        : '';
     } else {
-      appNo = 'VL30-DEMO';
+      appNo = 'VL30-DEMO'; lastFileWarn = '';
     }
     lastData = d; lastNo = appNo;
     showDone(appNo);
@@ -509,9 +533,11 @@ form.addEventListener('submit', async e => {
 });
 
 function showDone(no){
-  form.classList.add('hidden'); $('#demoBanner').classList.add('hidden');
+  form.classList.add('hidden'); $('#demoBanner').classList.add('hidden'); $('#inappBanner').classList.add('hidden');
   $('#done').classList.remove('hidden');
   $('#doneNo').textContent = no;
+  $('#fileWarn').textContent = lastFileWarn; $('#fileWarn').classList.toggle('hidden', !lastFileWarn);
+  $('#printBtn').classList.toggle('hidden', IN_APP);
   const hasLine = !!CONFIG.LINE_OA_URL;
   $('#lineSection').classList.toggle('hidden', !hasLine);
   $('#lineBtn').classList.toggle('hidden', !hasLine);
@@ -526,6 +552,34 @@ function showDone(no){
   window.scrollTo({top:0, behavior:'smooth'});
 }
 $('#printBtn').addEventListener('click', () => window.print());
+
+/* ดาวน์โหลดใบสมัครเป็น PDF (ใช้ได้แม้ในเบราว์เซอร์ของแอปที่สั่งพิมพ์ไม่ได้) */
+const loadScript = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('โหลดไม่สำเร็จ')); document.head.appendChild(s); });
+$('#pdfBtn').addEventListener('click', async () => {
+  const btn = $('#pdfBtn'), label = btn.textContent;
+  btn.disabled = true; btn.textContent = 'กำลังสร้าง PDF...';
+  try {
+    if (!window.html2canvas) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+    if (!window.jspdf) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    const stage = $('#pdfStage');
+    stage.innerHTML = $('#printDoc').innerHTML;
+    await Promise.all([...stage.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+    const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+    const pages = stage.querySelectorAll('.pg');
+    for (let i = 0; i < pages.length; i++) {
+      const canvas = await window.html2canvas(pages[i], { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+      const h = Math.min(297, canvas.height * 210 / canvas.width);
+      if (i) pdf.addPage();
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 210, h);
+    }
+    stage.innerHTML = '';
+    pdf.save('ใบสมัคร_' + lastNo + '.pdf');
+  } catch (err) {
+    alert('สร้าง PDF ไม่สำเร็จ กรุณาเปิดหน้านี้ใน Safari หรือ Chrome แล้วกดพิมพ์ใบสมัคร');
+  }
+  btn.disabled = false; btn.textContent = label;
+});
 $('#homeBtn').addEventListener('click', () => { window.location.href = window.location.pathname; });
 
 /* ---------- สร้างเอกสารสำหรับพิมพ์ (หน้าตาใกล้เคียงใบสมัครกระดาษ) ---------- */
