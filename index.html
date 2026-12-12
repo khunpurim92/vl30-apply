@@ -311,6 +311,7 @@ table.pt th{font-weight:600;text-align:center}
     <div class="btnrow">
       <a id="lineBtn" class="btn-line" href="#" target="_blank" rel="noopener">เพิ่มเพื่อน LINE</a>
       <button class="btn btn-ghost" id="printBtn" type="button">พิมพ์ใบสมัคร / บันทึกเป็น PDF</button>
+      <button class="btn btn-ghost" id="homeBtn" type="button">กลับหน้าแรก</button>
     </div>
   </div>
 </div>
@@ -522,6 +523,7 @@ function showDone(no){
   window.scrollTo({top:0, behavior:'smooth'});
 }
 $('#printBtn').addEventListener('click', () => window.print());
+$('#homeBtn').addEventListener('click', () => { window.location.href = window.location.pathname; });
 
 /* ---------- สร้างเอกสารสำหรับพิมพ์ (หน้าตาใกล้เคียงใบสมัครกระดาษ) ---------- */
 const TH_M = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
