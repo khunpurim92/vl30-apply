@@ -6,7 +6,7 @@
  */
 const CONFIG = {
   SHEET_NAME: 'ใบสมัคร',
-  STAFF_EMAILS: 'staff1@example.com, staff2@example.com', // อีเมลเจ้าหน้าที่ที่จะได้รับแจ้งเตือน (คั่นด้วย ,)
+  STAFF_EMAILS: 'purim.s@rumail.ru.ac.th, visionary_leaders@hotmail.co.th', // อีเมลเจ้าหน้าที่ที่จะได้รับแจ้งเตือน (คั่นด้วย ,)
   PREFIX: 'VL30-',                    // รูปแบบเลขที่ใบสมัคร เช่น VL30-0001
   PROJECT_FOLDER_NAME: 'ระบบรับสมัคร VL30', // โฟลเดอร์หลัก: เก็บชีตนี้และไฟล์ผู้สมัครทั้งหมด (แชร์โฟลเดอร์นี้ให้เจ้าหน้าที่ที่เดียว)
   FOLDER_NAME: 'ไฟล์ผู้สมัคร VL30',     // โฟลเดอร์ย่อยที่เก็บไฟล์ของผู้สมัครแต่ละคน
