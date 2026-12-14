@@ -186,6 +186,9 @@ table.pt th{font-weight:600;text-align:center}
     <div class="c4"><label class="f">FIRST NAME <span class="req">*</span></label><input type="text" name="fname_en" required style="text-transform:uppercase"></div>
     <div class="c4"><label class="f">LAST NAME <span class="req">*</span></label><input type="text" name="lname_en" required style="text-transform:uppercase"></div>
   </div>
+  <div class="grid">
+    <div class="c6"><label class="f">เลขประจำตัวประชาชน 13 หลัก <span class="req">*</span></label><input type="text" name="id_card" inputmode="numeric" maxlength="17" placeholder="x-xxxx-xxxxx-xx-x" autocomplete="off"></div>
+  </div>
 
   <h3>1.2 วันเกิด</h3>
   <div class="grid">
@@ -198,20 +201,20 @@ table.pt th{font-weight:600;text-align:center}
 
   <h3>1.3 ที่อยู่ปัจจุบัน (เพื่อติดต่อ)</h3>
   <div class="grid">
-    <div class="c3"><label class="f">เลขที่</label><input type="text" name="addr_no"></div>
+    <div class="c3"><label class="f">เลขที่ <span class="req">*</span></label><input type="text" name="addr_no"></div>
     <div class="c6"><label class="f">หมู่บ้าน/อาคาร</label><input type="text" name="addr_village"></div>
     <div class="c3"><label class="f">ซอย</label><input type="text" name="addr_soi"></div>
     <div class="c4"><label class="f">ถนน</label><input type="text" name="addr_road"></div>
-    <div class="c4"><label class="f">แขวง/ตำบล</label><input type="text" name="addr_subdistrict"></div>
-    <div class="c4"><label class="f">เขต/อำเภอ</label><input type="text" name="addr_district"></div>
-    <div class="c4"><label class="f">จังหวัด</label><input type="text" name="addr_province"></div>
-    <div class="c4"><label class="f">รหัสไปรษณีย์</label><input type="text" name="addr_postcode" inputmode="numeric" maxlength="5"></div>
+    <div class="c4"><label class="f">แขวง/ตำบล <span class="req">*</span></label><input type="text" name="addr_subdistrict"></div>
+    <div class="c4"><label class="f">เขต/อำเภอ <span class="req">*</span></label><input type="text" name="addr_district"></div>
+    <div class="c4"><label class="f">จังหวัด <span class="req">*</span></label><input type="text" name="addr_province"></div>
+    <div class="c4"><label class="f">รหัสไปรษณีย์ <span class="req">*</span></label><input type="text" name="addr_postcode" inputmode="numeric" maxlength="5"></div>
     <div class="c4"><label class="f">โทรศัพท์/มือถือ <span class="req">*</span></label><input type="tel" name="phone" required></div>
     <div class="c8"><label class="f">E-mail <span class="req">*</span></label><input type="email" name="email" required></div>
     <div class="c4"><label class="f">LINE ID</label><input type="text" name="line_id"></div>
   </div>
 
-  <h3>1.4 การทำงานปัจจุบัน</h3>
+  <h3>1.4 การทำงานปัจจุบัน <span class="req">*</span></h3>
   <div class="opts">
     <label><input type="radio" name="work_status" value="ยังไม่ได้ทำงาน"> ยังไม่ได้ทำงาน</label>
     <label><input type="radio" name="work_status" value="ทำงานแล้ว"> ทำงานแล้ว</label>
@@ -220,8 +223,8 @@ table.pt th{font-weight:600;text-align:center}
     <div class="grid">
       <div class="c2"><label class="f">ทำงานมาแล้ว (ปี)</label><input type="number" name="work_years" min="0"></div>
       <div class="c6"><label class="f">ตำแหน่ง</label><input type="text" name="work_position"></div>
-      <div class="c4"><label class="f">เงินเดือน (บาท)</label><input type="text" name="work_salary" inputmode="numeric"></div>
-      <div class="c8"><label class="f">ชื่อที่ทำงานปัจจุบัน</label><input type="text" name="work_name"></div>
+      <div class="c4"><label class="f">เงินเดือน (บาท) <span class="req">*</span></label><input type="text" name="work_salary" inputmode="numeric"></div>
+      <div class="c8"><label class="f">ชื่อที่ทำงานปัจจุบัน <span class="req">*</span></label><input type="text" name="work_name"></div>
       <div class="c4"><label class="f">เลขที่</label><input type="text" name="work_no"></div>
       <div class="c4"><label class="f">ถนน</label><input type="text" name="work_road"></div>
       <div class="c4"><label class="f">แขวง/ตำบล</label><input type="text" name="work_subdistrict"></div>
@@ -244,7 +247,8 @@ table.pt th{font-weight:600;text-align:center}
 <!-- 2. คุณวุฒิ -->
 <div class="card">
   <h2>2. คุณวุฒิของผู้สมัคร</h2>
-  <h3>2.1 ประวัติการศึกษา</h3>
+  <h3>2.1 ประวัติการศึกษา <span class="req">*</span></h3>
+  <p class="fee" style="margin-top:-4px">กรอกแถวแรกให้ครบทุกช่อง (วุฒิปริญญาตรีที่ใช้สมัคร)</p>
   <table class="edu">
     <thead><tr><th style="width:34%">โรงเรียน/วิทยาลัย/มหาวิทยาลัย</th><th style="width:11%">จาก พ.ศ.</th><th style="width:11%">ถึง พ.ศ.</th><th>ประกาศนียบัตร/ปริญญา และสาขา</th><th style="width:10%">เกรดเฉลี่ย</th></tr></thead>
     <tbody id="eduBody"></tbody>
@@ -511,6 +515,19 @@ function collect(){
   return d;
 }
 
+/* ตรวจเลขประจำตัวประชาชน 13 หลัก (ตรวจหลักสุดท้ายตามสูตรของกรมการปกครอง) */
+function validThaiId(v){
+  const id = String(v || '').replace(/\D/g, '');
+  if (id.length !== 13) return false;
+  let sum = 0; for (let i = 0; i < 12; i++) sum += +id[i] * (13 - i);
+  return (11 - sum % 11) % 10 === +id[12];
+}
+form.id_card.addEventListener('input', () => {
+  const d = form.id_card.value.replace(/\D/g, '').slice(0, 13);
+  const parts = [d.slice(0,1), d.slice(1,5), d.slice(5,10), d.slice(10,12), d.slice(12)].filter(Boolean);
+  form.id_card.value = parts.join('-');
+});
+
 /* ตรวจช่องบังคับ */
 function validate(){
   let firstBad = null, msgs = [];
@@ -520,6 +537,15 @@ function validate(){
   need(form.querySelector('[name=title_th]:checked'), null, 'เลือกคำนำหน้าชื่อ');
   ['fname_th','lname_th','title_en','fname_en','lname_en','phone'].forEach(n => need(form[n].value.trim(), form[n], ''));
   need(form.dob.value, $('.dobrow'), 'เลือกวัน เดือน ปีเกิดให้ครบ');
+  need(validThaiId(form.id_card.value), form.id_card, 'เลขประจำตัวประชาชนไม่ถูกต้อง');
+  ['addr_no','addr_subdistrict','addr_district','addr_province'].forEach(n => need(form[n].value.trim(), form[n], ''));
+  need(/^\d{5}$/.test(form.addr_postcode.value.trim()), form.addr_postcode, 'รหัสไปรษณีย์ต้องเป็นตัวเลข 5 หลัก');
+  need(form.querySelector('[name=work_status]:checked'), null, 'เลือกสถานะการทำงาน');
+  if (form.querySelector('[name=work_status]:checked')?.value === 'ทำงานแล้ว') {
+    need(form.work_salary.value.trim(), form.work_salary, 'กรอกเงินเดือน');
+    need(form.work_name.value.trim(), form.work_name, '');
+  }
+  ['edu1_inst','edu1_from','edu1_to','edu1_degree','edu1_gpa'].forEach(n => need(form[n].value.trim(), form[n], ''));
   need(/^\S+@\S+\.\S+$/.test(form.email.value.trim()), form.email, 'กรอกอีเมลให้ถูกต้อง');
   need(form.consent_pdpa.checked && form.certify.checked, null, 'ติ๊กยินยอมและรับรองข้อมูลท้ายฟอร์ม');
   const box = $('#formErr');
@@ -535,7 +561,7 @@ function validate(){
 }
 
 /* ส่งใบสมัคร */
-let lastData = null, lastNo = '', lastFileWarn = '';
+let lastData = null, lastNo = '', lastFileWarn = '', lastToken = '';
 form.addEventListener('submit', async e => {
   e.preventDefault();
   if (!validate()) return;
@@ -551,7 +577,7 @@ form.addEventListener('submit', async e => {
       const res = await fetch(CONFIG.SCRIPT_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) });
       const j = await res.json();
       if (!j.ok) throw new Error(j.error || 'บันทึกไม่สำเร็จ');
-      appNo = j.appNo;
+      appNo = j.appNo; lastToken = j.token || '';
       lastFileWarn = (nFiles && (j.filesSaved || 0) < nFiles)
         ? `ระบบได้รับใบสมัครแล้ว แต่ไฟล์แนบบันทึกไม่ครบ (${j.filesSaved || 0} จาก ${nFiles} ไฟล์) กรุณาส่งไฟล์ที่เหลือทาง LINE ของโครงการ หรือนำมาส่งในวันสมัคร`
         : '';
@@ -623,12 +649,28 @@ async function prepareFiles(no){
     stage.innerHTML = '';
     const pdfFile = new File([pdf.output('blob')], `ใบสมัคร_${no}.pdf`, { type: 'application/pdf' });
     saveFiles = { pdf: pdfFile, imgs };
+    uploadAppPdf(no, pdfFile);
     pdfBtn.disabled = imgBtn.disabled = false;
     pdfBtn.textContent = 'บันทึกใบสมัคร (PDF)';
     $('#saveHint').textContent = IS_MOBILE ? 'กดบันทึกแล้วเลือก “บันทึกไปยังไฟล์” “บันทึกรูปภาพ” หรือส่งเข้าไลน์ของตัวเองก็ได้' : '';
   } catch (err) {
     pdfBtn.textContent = 'สร้างไฟล์ไม่สำเร็จ';
     $('#saveHint').textContent = 'กรุณาเปิดหน้านี้ใน Safari หรือ Chrome แล้วกดพิมพ์ใบสมัคร';
+  }
+}
+
+/* ส่งใบสมัคร PDF ที่สร้างแล้วเข้าโฟลเดอร์ของผู้สมัครใน Drive (ให้เจ้าหน้าที่ใช้ต่อ) */
+async function uploadAppPdf(no, file){
+  if (!CONFIG.SCRIPT_URL || !lastToken) return;
+  const data = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(String(fr.result).split(',')[1]); fr.readAsDataURL(file); });
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(CONFIG.SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'attachPdf', appNo: no, token: lastToken, data }) });
+      const j = await res.json();
+      if (j.ok) return;
+    } catch (e) {}
+    await new Promise(r => setTimeout(r, 2000));
   }
 }
 
@@ -685,6 +727,7 @@ function buildPrint(d, no){
     <div class="ln">1.1 ชื่อ ${C(d.title_th==='นาย','นาย')}${C(d.title_th==='นาง','นาง')}${C(d.title_th==='นางสาว','นางสาว')}${C(d.title_th==='อื่น ๆ','อื่น ๆ ระบุ')} ${F(d.title_th_other)}</div>
     <div class="ln">ชื่อ ${F(d.fname_th,'w2')} นามสกุล ${F(d.lname_th,'w2')} ชื่อเล่น ${F(d.nickname)}</div>
     <div class="ln">NAME ${C(d.title_en==='MR.','MR.')}${C(d.title_en==='MRS.','MRS.')}${C(d.title_en==='MS.','MS.')}${C(d.title_en==='OTHER','OTHER')} FIRST NAME ${F(d.fname_en,'w2')} LAST NAME ${F(d.lname_en,'w2')}</div>
+    <div class="ln">เลขประจำตัวประชาชน ${F(d.id_card,'w2')}</div>
     <div class="ln">1.2 วัน/เดือน/ปีเกิด ${F(thDate(d.dob),'w2')} สถานที่เกิด (จังหวัด) ${F(d.birth_province,'w1')} อายุ ${F(d.age)} ปี</div>
     <div class="ln">1.3 ที่อยู่ปัจจุบัน เลขที่ ${F(d.addr_no)} หมู่บ้าน ${F(d.addr_village,'w1')} ซอย ${F(d.addr_soi)} ถนน ${F(d.addr_road)}</div>
     <div class="ln">แขวง/ตำบล ${F(d.addr_subdistrict,'w1')} เขต/อำเภอ ${F(d.addr_district,'w1')} จังหวัด ${F(d.addr_province,'w1')} รหัสไปรษณีย์ ${F(d.addr_postcode)}</div>
