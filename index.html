@@ -211,7 +211,7 @@ table.pt th{font-weight:600;text-align:center}
     <div class="c4"><label class="f">รหัสไปรษณีย์ <span class="req">*</span></label><input type="text" name="addr_postcode" inputmode="numeric" maxlength="5"></div>
     <div class="c4"><label class="f">โทรศัพท์/มือถือ <span class="req">*</span></label><input type="tel" name="phone" required></div>
     <div class="c8"><label class="f">E-mail <span class="req">*</span></label><input type="email" name="email" required></div>
-    <div class="c4"><label class="f">LINE ID</label><input type="text" name="line_id"></div>
+    <div class="c4"><label class="f">LINE ID <span class="req">*</span></label><input type="text" name="line_id" autocomplete="off"></div>
   </div>
 
   <h3>1.4 การทำงานปัจจุบัน <span class="req">*</span></h3>
@@ -535,7 +535,7 @@ function validate(){
   const need = (ok, el, msg) => { if (!ok){ msgs.push(msg); if (el){ el.classList.add('invalid'); firstBad = firstBad || el; } } };
   need(form.querySelector('[name=major]:checked'), form.querySelector('[name=major]').closest('.card'), 'เลือกกลุ่มวิชาที่สมัคร');
   need(form.querySelector('[name=title_th]:checked'), null, 'เลือกคำนำหน้าชื่อ');
-  ['fname_th','lname_th','title_en','fname_en','lname_en','phone'].forEach(n => need(form[n].value.trim(), form[n], ''));
+  ['fname_th','lname_th','title_en','fname_en','lname_en','phone','line_id'].forEach(n => need(form[n].value.trim(), form[n], ''));
   need(form.dob.value, $('.dobrow'), 'เลือกวัน เดือน ปีเกิดให้ครบ');
   need(validThaiId(form.id_card.value), form.id_card, 'เลขประจำตัวประชาชนไม่ถูกต้อง');
   ['addr_no','addr_subdistrict','addr_district','addr_province'].forEach(n => need(form[n].value.trim(), form[n], ''));
@@ -717,7 +717,8 @@ function buildPrint(d, no){
     <div class="pd-c" style="margin-right:2.8cm;margin-left:2.8cm">
       <img src="logo-black.png" alt="" style="width:2cm;height:2cm;display:block;margin:0 auto 4px">
       <div class="pd-h1">ใบสมัครคัดเลือกเข้าศึกษา</div>
-      <div>โครงการพิเศษ หลักสูตรบริหารธุรกิจมหาบัณฑิต (M.B.A. for Visionary Leaders) รุ่นที่ ๓๐</div>
+      <div>โครงการพิเศษ หลักสูตรบริหารธุรกิจมหาบัณฑิต (M.B.A. for Visionary Leaders)</div>
+      <div style="white-space:nowrap">รุ่นที่ ๓๐</div>
       <div>มหาวิทยาลัยรามคำแหง ภาค ๒ ปีการศึกษา ๒๕๖๙</div>
     </div>
     <div style="margin-top:14px">กลุ่มวิชาที่สมัคร ${C(d.major?.startsWith('วิชาเอกการจัดการ'),'วิชาเอกการจัดการ (เรียนวันเสาร์)')} ${C(d.major?.startsWith('วิชาเอกการตลาด'),'วิชาเอกการตลาด (เรียนวันอาทิตย์)')}</div>
