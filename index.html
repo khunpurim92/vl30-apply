@@ -718,13 +718,13 @@ function buildPrint(d, no){
       <img src="logo-black.png" alt="" style="width:2cm;height:2cm;display:block;margin:0 auto 4px">
       <div class="pd-h1">ใบสมัครคัดเลือกเข้าศึกษา</div>
       <div>โครงการพิเศษ หลักสูตรบริหารธุรกิจมหาบัณฑิต (M.B.A. for Visionary Leaders)</div>
-      <div style="white-space:nowrap">รุ่นที่ ๓๐</div>
-      <div>มหาวิทยาลัยรามคำแหง ภาค ๒ ปีการศึกษา ๒๕๖๙</div>
+      <div style="white-space:nowrap">รุ่นที่ 30</div>
+      <div>มหาวิทยาลัยรามคำแหง ภาค 2 ปีการศึกษา 2569</div>
     </div>
     <div style="margin-top:14px">กลุ่มวิชาที่สมัคร ${C(d.major?.startsWith('วิชาเอกการจัดการ'),'วิชาเอกการจัดการ (เรียนวันเสาร์)')} ${C(d.major?.startsWith('วิชาเอกการตลาด'),'วิชาเอกการตลาด (เรียนวันอาทิตย์)')}</div>
-    <div>ค่าธรรมเนียมการศึกษา : หลักสูตร ๑๙๙,๐๐๐ บาท (ศึกษาดูงาน ณ สาธารณรัฐประชาชนจีน)</div>
+    <div>ค่าธรรมเนียมการศึกษา : หลักสูตร 199,000 บาท (ศึกษาดูงาน ณ สาธารณรัฐประชาชนจีน)</div>
 
-    <div class="sec">๑. รายละเอียดส่วนตัว</div>
+    <div class="sec">1. รายละเอียดส่วนตัว</div>
     <div class="ln">1.1 ชื่อ ${C(d.title_th==='นาย','นาย')}${C(d.title_th==='นาง','นาง')}${C(d.title_th==='นางสาว','นางสาว')}${C(d.title_th==='อื่น ๆ','อื่น ๆ ระบุ')} ${F(d.title_th_other)}</div>
     <div class="ln">ชื่อ ${F(d.fname_th,'w2')} นามสกุล ${F(d.lname_th,'w2')} ชื่อเล่น ${F(d.nickname)}</div>
     <div class="ln">NAME ${C(d.title_en==='MR.','MR.')}${C(d.title_en==='MRS.','MRS.')}${C(d.title_en==='MS.','MS.')}${C(d.title_en==='OTHER','OTHER')} FIRST NAME ${F(d.fname_en,'w2')} LAST NAME ${F(d.lname_en,'w2')}</div>
@@ -752,9 +752,9 @@ function buildPrint(d, no){
     <div class="ln">3.1 ${F(d.ref1,'wf')}</div><div class="ln">3.2 ${F(d.ref2,'wf')}</div>
     <div class="sec">4. มูลเหตุจูงใจที่เข้าศึกษา</div>
     <div class="ln">4.1 ${F(d.motive1,'wf')}</div><div class="ln">4.2 ${F(d.motive2,'wf')}</div><div class="ln">4.3 ${F(d.motive3,'wf')}</div>
-    <div class="sec">๕. ได้รับข้อมูลการเปิดรับสมัครมาจากที่ใด</div>
-    <div class="ln">${C(has('source','Google'),'1. Google')}<br>${C(has('source','Facebook | Instagram | Tiktok'),'2. Facebook | Instagram | Tiktok')}<br>${C(has('source','Website : www.vl.ru.ac.th'),'3. Website : www.vl.ru.ac.th')}<br>${C(has('source','Website : www.mba-vl-ru.com'),'๔. Website : www.mba-vl-ru.com')}<br>${C(has('source','ศิษย์เก่า รุ่นพี่ฯลฯ'),'๕. ศิษย์เก่า รุ่นพี่ฯลฯ')}</div>
-    <div class="sec">๖. เอกสารสำคัญที่นำส่งพร้อมใบสมัคร</div>
+    <div class="sec">5. ได้รับข้อมูลการเปิดรับสมัครมาจากที่ใด</div>
+    <div class="ln">${C(has('source','Google'),'1. Google')}<br>${C(has('source','Facebook | Instagram | Tiktok'),'2. Facebook | Instagram | Tiktok')}<br>${C(has('source','Website : www.vl.ru.ac.th'),'3. Website : www.vl.ru.ac.th')}<br>${C(has('source','Website : www.mba-vl-ru.com'),'4. Website : www.mba-vl-ru.com')}<br>${C(has('source','ศิษย์เก่า รุ่นพี่ฯลฯ'),'5. ศิษย์เก่า รุ่นพี่ฯลฯ')}</div>
+    <div class="sec">6. เอกสารสำคัญที่นำส่งพร้อมใบสมัคร</div>
     <div class="ln">${C(has('docs','สำเนาปริญญาบัตร หรือ สำเนาใบรับรองสภา 1 ฉบับ'),'1. สำเนาปริญญาบัตร หรือ สำเนาใบรับรองสภา 1 ฉบับ')}<br>${C(has('docs','สำเนาใบแสดงผลการศึกษาชั้นปริญญาตรี 1 ฉบับ'),'2. สำเนาใบแสดงผลการศึกษาชั้นปริญญาตรี 1 ฉบับ')}<br>${C(has('docs','สำเนาบัตรประจำตัวประชาชน หรือบัตรประจำตัวข้าราชการ 1 ฉบับ'),'3. สำเนาบัตรประจำตัวประชาชน หรือบัตรประจำตัวข้าราชการ 1 ฉบับ')}</div>
     <div style="margin-top:10px;text-indent:2.5em">ขอรับรองว่า ข้าพเจ้าเป็นผู้มีคุณสมบัติครบถ้วนตามประกาศของมหาวิทยาลัยฯ และข้อความที่ข้าพเจ้ากรอกข้างบนนี้ พร้อมทั้งหลักฐานที่ใช้สมัครทั้งหมดถูกต้องตรงกับความเป็นจริงทุกประการ</div>
     <div class="sig">ลงชื่อ.......................................................ผู้สมัครเข้าศึกษา<br>
